@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Udhaya Kumar — Web & Software Development</title>
+<meta name="description" content="Professional website and business software development in Chennai. Django, Python, PostgreSQL. Fast delivery, affordable pricing."/>
+<meta property="og:title" content="Udhaya Kumar — Web & Software Development"/>
+<meta property="og:description" content="Modern websites and custom software for businesses in Chennai and across India. Fast delivery, affordable pricing."/>
+<meta property="og:type" content="website"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#050d1f;
+  --navy2:#0a1628;
+  --navy3:#0f1e35;
+  --card-bg:rgba(15,30,53,0.7);
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --amber:#f5a623;
+  --amber2:#e8940d;
+  --blue-accent:#4f8ef7;
+  --text:#e8edf5;
+  --muted:#7a8aaa;
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
+
+/* NAVBAR */
+#mainNav{background:rgba(5,13,31,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-border);padding:0;transition:all 0.3s}
+#mainNav.scrolled{background:rgba(5,13,31,0.98);box-shadow:0 2px 30px rgba(0,0,0,0.4)}
+.navbar-brand{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:var(--white)!important}
+.navbar-brand span{color:var(--amber)}
+.nav-link{color:var(--muted)!important;font-size:14px;font-weight:500;padding:8px 14px!important;transition:color 0.2s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--amber);transition:width 0.3s;border-radius:2px}
+.nav-link:hover{color:var(--white)!important}
+.nav-link:hover::after,.nav-link.active::after{width:60%}
+.nav-link.active{color:var(--amber)!important}
+.navbar-toggler{border:1px solid var(--glass-border);color:var(--muted)}
+.navbar-toggler-icon{filter:invert(0.6)}
+.btn-nav-cta{background:var(--amber);color:#000!important;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:9px 20px!important;border-radius:8px;transition:all 0.2s!important}
+.btn-nav-cta:hover{background:var(--amber2)!important;transform:translateY(-1px)}
+.btn-nav-cta::after{display:none!important}
+
+/* HERO */
+.hero-section{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 0 60px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,142,247,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 60%,rgba(245,166,35,0.06) 0%,transparent 60%);pointer-events:none}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25);color:var(--amber);font-size:13px;font-weight:600;padding:7px 18px;border-radius:100px;margin-bottom:24px}
+.badge-dot{width:7px;height:7px;background:var(--amber);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(245,166,35,0.4)}50%{opacity:0.5;box-shadow:0 0 0 6px rgba(245,166,35,0)}}
+.hero-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(34px,5vw,62px);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:16px}
+.hero-title .accent{color:var(--amber)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:28px}
+.hero-stars{display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.star-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.star-row .stars{color:var(--amber);letter-spacing:1px;font-size:12px}
+.star-row .label{font-weight:500;color:var(--text)}
+.btn-hero-primary{background:var(--amber);color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:15px 32px;border-radius:10px;border:none;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-hero-primary:hover{background:var(--amber2);color:#000;transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,0.3)}
+.btn-hero-wa{background:#25D366;color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:15px 32px;border-radius:10px;border:none;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-hero-wa:hover{background:#1ebe5d;color:#000;transform:translateY(-2px)}
+.hero-code-card{background:rgba(15,30,53,0.8);border:1px solid var(--glass-border);border-radius:16px;padding:24px;backdrop-filter:blur(10px);font-family:'Courier New',monospace;font-size:13px;line-height:1.8}
+.code-dot-row{display:flex;gap:6px;margin-bottom:16px}
+.cdot{width:12px;height:12px;border-radius:50%}
+.code-line .kw{color:#c792ea}
+.code-line .fn{color:#82aaff}
+.code-line .str{color:#c3e88d}
+.code-line .cm{color:#546e7a}
+.code-line .var{color:#f78c6c}
+.code-line .num{color:#f5a623}
+
+/* STATS */
+.stats-section{background:var(--navy2);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);padding:50px 0}
+.stat-card{text-align:center;padding:20px}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:42px;font-weight:800;color:var(--white);line-height:1}
+.stat-num sup{font-size:22px;color:var(--amber)}
+.stat-tag{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:2px}
+.stat-label{font-size:14px;color:var(--muted);margin-top:6px}
+.stat-icon{font-size:28px;color:var(--amber);margin-bottom:10px}
+
+/* SECTION COMMONS */
+section{padding:90px 0}
+.section-eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--muted);max-width:540px;line-height:1.7}
+.divider{width:48px;height:3px;background:var(--amber);border-radius:2px;margin:0 auto 16px}
+
+/* GLASS CARD */
+.glass-card{background:rgba(15,30,53,0.6);border:1px solid var(--glass-border);border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.3s;padding:32px 28px}
+.glass-card:hover{border-color:rgba(245,166,35,0.35);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.35)}
+
+/* SERVICES */
+.services-section{background:var(--navy)}
+.service-icon-box{width:54px;height:54px;border-radius:14px;background:rgba(245,166,35,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--amber);margin-bottom:18px;transition:all 0.3s}
+.glass-card:hover .service-icon-box{background:rgba(245,166,35,0.2);transform:scale(1.1)}
+.service-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px}
+.service-desc{font-size:14px;color:var(--muted);line-height:1.65}
+.service-tag{display:inline-block;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--blue-accent);font-size:11px;font-weight:600;padding:4px 12px;border-radius:6px;margin-top:14px}
+
+/* WHY */
+.why-section{background:var(--navy2)}
+.why-item{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--glass-border)}
+.why-item:last-child{border-bottom:none}
+.why-check{width:34px;height:34px;border-radius:50%;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:13px;flex-shrink:0;margin-top:2px}
+.why-text-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px}
+.why-text-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* PROCESS */
+.process-section{background:var(--navy)}
+.process-track{position:relative;padding-left:60px}
+.process-track::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--amber),rgba(245,166,35,0.1));border-radius:2px}
+.process-item{position:relative;padding:28px 0 28px 0;display:flex;align-items:flex-start;gap:24px}
+.process-step-num{position:absolute;left:-52px;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 20px rgba(245,166,35,0.4)}
+.process-icon{width:52px;height:52px;border-radius:14px;background:rgba(15,30,53,0.8);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.process-step-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:6px}
+.process-step-desc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* PORTFOLIO / CASE STUDIES */
+.portfolio-section{background:var(--navy2)}
+.portfolio-card{background:rgba(15,30,53,0.7);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;transition:all 0.3s}
+.portfolio-card:hover{border-color:rgba(245,166,35,0.35);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.portfolio-preview{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.portfolio-inner-card{background:rgba(5,13,31,0.95);border:1px solid var(--glass-border);border-radius:10px;width:85%;padding:0;overflow:hidden}
+.pcard-bar{background:rgba(255,255,255,0.05);padding:8px 12px;display:flex;align-items:center;gap:6px}
+.pcd{width:9px;height:9px;border-radius:50%}
+.pcard-url{flex:1;background:rgba(0,0,0,0.3);border-radius:4px;padding:3px 10px;font-size:9px;color:var(--muted);margin-left:6px;font-family:'Courier New',monospace}
+.pcard-body{padding:14px}
+.portfolio-body{padding:22px}
+.portfolio-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px}
+.case-study-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.case-block{background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:8px;padding:10px 12px}
+.case-block-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.case-block-text{font-size:12px;color:var(--muted);line-height:1.5}
+.tech-pills{display:flex;flex-wrap:wrap;gap:6px}
+.tech-pill{background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--muted);font-size:11px;padding:4px 10px;border-radius:6px;font-weight:500}
+
+/* TECH STACK */
+.tech-section{background:var(--navy)}
+.tech-card{background:rgba(15,30,53,0.7);border:1px solid var(--glass-border);border-radius:14px;padding:22px 16px;text-align:center;transition:all 0.3s;cursor:default}
+.tech-card:hover{border-color:rgba(245,166,35,0.35);transform:translateY(-4px);background:rgba(15,30,53,0.9)}
+.tech-logo{width:40px;height:40px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.tech-logo svg{width:40px;height:40px}
+.tech-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--white)}
+.tech-type{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* PRICING */
+.pricing-section{background:var(--navy2)}
+.pricing-card{background:rgba(15,30,53,0.7);border:1px solid var(--glass-border);border-radius:20px;padding:36px 28px;position:relative;transition:all 0.3s;height:100%}
+.pricing-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.pricing-card.featured{border-color:rgba(245,166,35,0.5);background:rgba(245,166,35,0.04)}
+.featured-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px;padding:5px 18px;border-radius:100px;white-space:nowrap;box-shadow:0 4px 20px rgba(245,166,35,0.4)}
+.plan-name{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.plan-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:42px;font-weight:800;color:var(--white);line-height:1;margin-bottom:6px}
+.plan-price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan-desc{font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--glass-border);margin-bottom:20px}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.plan-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.plan-features li i{color:var(--amber);font-size:12px;width:16px}
+.btn-plan{width:100%;padding:13px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;display:block;text-align:center}
+.btn-plan-primary{background:var(--amber);color:#000}
+.btn-plan-primary:hover{background:var(--amber2);color:#000;transform:translateY(-1px)}
+.btn-plan-outline{background:transparent;color:var(--text);border:1px solid var(--glass-border)}
+.btn-plan-outline:hover{border-color:var(--amber);color:var(--amber)}
+
+/* FAQ */
+.faq-section{background:var(--navy)}
+.accordion-item{background:rgba(15,30,53,0.7)!important;border:1px solid var(--glass-border)!important;border-radius:12px!important;margin-bottom:12px;overflow:hidden}
+.accordion-button{background:rgba(15,30,53,0.7)!important;color:var(--white)!important;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;padding:18px 22px;box-shadow:none!important}
+.accordion-button:not(.collapsed){color:var(--amber)!important;background:rgba(245,166,35,0.05)!important}
+.accordion-button::after{filter:invert(0.6)}
+.accordion-button:not(.collapsed)::after{filter:invert(0.8) sepia(1) hue-rotate(5deg)}
+.accordion-body{background:rgba(10,22,40,0.5)!important;color:var(--muted);font-size:14px;line-height:1.7;padding:16px 22px 20px}
+
+/* ABOUT */
+.about-section{background:var(--navy2)}
+.about-avatar{width:110px;height:110px;border-radius:50%;background:rgba(245,166,35,0.08);border:3px solid rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;color:var(--muted);margin-bottom:20px;overflow:hidden;text-align:center;padding:12px}
+.about-avatar-placeholder{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted)}
+.about-avatar-placeholder i{font-size:36px;color:rgba(245,166,35,0.4)}
+.about-avatar-placeholder span{font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.skill-badge{display:inline-block;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--blue-accent);font-size:12px;font-weight:600;padding:5px 14px;border-radius:8px;margin:4px}
+
+/* CONTACT */
+.contact-section{background:var(--navy)}
+.contact-icon-box{width:52px;height:52px;border-radius:14px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--amber);flex-shrink:0}
+.contact-form-card{background:rgba(15,30,53,0.8);border:1px solid var(--glass-border);border-radius:20px;padding:36px;backdrop-filter:blur(12px)}
+.form-control,.form-select{background:rgba(5,13,31,0.8)!important;border:1px solid var(--glass-border)!important;color:var(--text)!important;border-radius:9px!important;padding:12px 16px!important;font-size:14px!important;transition:border-color 0.2s!important}
+.form-control:focus,.form-select:focus{border-color:rgba(245,166,35,0.5)!important;box-shadow:0 0 0 3px rgba(245,166,35,0.08)!important;outline:none!important}
+.form-control::placeholder{color:var(--muted)!important}
+.form-select option{background:var(--navy2);color:var(--text)}
+.form-label{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.btn-submit{background:var(--amber);color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:14px 32px;border-radius:10px;border:none;width:100%;transition:all 0.2s;cursor:pointer}
+.btn-submit:hover{background:var(--amber2);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:rgba(5,13,31,0.98);border-top:1px solid var(--glass-border);padding:60px 0 28px}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:var(--white)}
+.footer-logo span{color:var(--amber)}
+.footer-tagline{font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:20px}
+.footer-links h6{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;color:var(--text);letter-spacing:1px;margin-bottom:16px}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-links li a:hover{color:var(--amber)}
+.social-link{width:40px;height:40px;border-radius:10px;background:var(--glass);border:1px solid var(--glass-border);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all 0.2s;margin-right:8px}
+.social-link:hover{border-color:var(--amber);color:var(--amber);background:rgba(245,166,35,0.08)}
+.footer-bottom{border-top:1px solid var(--glass-border);padding-top:24px;margin-top:48px}
+
+/* FLOATING WA */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:wa-bounce 3s ease-in-out infinite;transition:transform 0.2s}
+.wa-float:hover{color:#fff;transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,0.65)}
+@keyframes wa-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* AI CHAT WIDGET */
+.chat-widget{position:fixed;bottom:96px;right:28px;z-index:998;width:220px;background:rgba(10,22,40,0.97);border:1px solid rgba(245,166,35,0.3);border-radius:16px;padding:16px;backdrop-filter:blur(16px);box-shadow:0 8px 40px rgba(0,0,0,0.5);display:none;flex-direction:column;gap:10px;animation:chat-in 0.25s ease}
+.chat-widget.visible{display:flex}
+@keyframes chat-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.chat-widget-header{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;color:var(--white);display:flex;align-items:center;gap:8px}
+.chat-widget-header i{color:#25D366}
+.chat-widget-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.chat-btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:10px;border-radius:9px;text-decoration:none;transition:background 0.2s}
+.chat-btn-wa:hover{background:#1ebe5d;color:#000}
+.chat-btn-quote{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;padding:10px;border-radius:9px;text-decoration:none;transition:background 0.2s}
+.chat-btn-quote:hover{background:var(--amber2);color:#000}
+.chat-toggle-btn{position:fixed;bottom:96px;right:94px;z-index:998;width:44px;height:44px;background:rgba(10,22,40,0.97);border:1px solid rgba(245,166,35,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:16px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:all 0.2s}
+.chat-toggle-btn:hover{border-color:var(--amber);background:rgba(245,166,35,0.08)}
+
+/* MISC */
+.amber{color:var(--amber)}
+.accent{background:linear-gradient(135deg,var(--amber),#ff8c42);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glow-dot{display:inline-block;width:6px;height:6px;background:var(--amber);border-radius:50%;margin-right:8px;box-shadow:0 0 8px rgba(245,166,35,0.7)}
+
+@media(max-width:768px){
+  .hero-section{padding:80px 0 50px}
+  .hero-title{font-size:32px}
+  .stat-num{font-size:32px}
+  .process-track{padding-left:50px}
+  .process-step-num{left:-42px;width:36px;height:36px;font-size:14px}
+  .case-study-grid{grid-template-columns:1fr}
+  .chat-widget{right:16px;bottom:88px;width:200px}
+  .chat-toggle-btn{right:84px;bottom:88px}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919159976065?text=Hi Udhaya, I'm interested in building a website / software." target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- AI CHAT WIDGET TOGGLE -->
+<button class="chat-toggle-btn" onclick="document.querySelector('.chat-widget').classList.toggle('visible')" title="Quick contact">
+  <i class="fas fa-comment-dots"></i>
+</button>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-widget-header"><i class="fas fa-circle" style="font-size:8px"></i> Hi 👋 Need a Website?</div>
+  <div class="chat-widget-sub">Get in touch — I respond within 2 hours.</div>
+  <a href="https://wa.me/919159976065?text=Hi Udhaya, I need a website!" target="_blank" class="chat-btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Me</a>
+  <a href="#contact" class="chat-btn-quote" onclick="document.querySelector('.chat-widget').classList.remove('visible')"><i class="fas fa-paper-plane"></i> Get Free Quote</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-code me-2" style="color:var(--amber);font-size:18px"></i>Udhaya <span>Kumar</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-nav-cta" href="#contact">Get Free Quote</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+        <div class="hero-badge"><div class="badge-dot"></div> Helping Businesses Build Websites & Software</div>
+        <h1 class="hero-title">Websites That<br><span class="accent">Grow Your</span><br>Business</h1>
+        <p class="hero-sub">Modern websites and custom software for businesses in Chennai and across India. Built fast, priced honestly.</p>
+        <div class="hero-stars">
+          <div class="star-row"><span class="stars">✓</span><span class="label">Fast Delivery — 5 to 15 Days</span></div>
+          <div class="star-row"><span class="stars">✓</span><span class="label">Affordable & Transparent Pricing</span></div>
+          <div class="star-row"><span class="stars">✓</span><span class="label">Mobile Responsive — Every Device</span></div>
+          <div class="star-row"><span class="stars">✓</span><span class="label">Direct Support</span></div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contact" class="btn-hero-primary"><i class="fas fa-paper-plane"></i> Get Free Quote</a>
+          <a href="https://wa.me/919159976065" target="_blank" class="btn-hero-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
+        <div class="hero-code-card">
+          <div class="code-dot-row">
+            <div class="cdot" style="background:#FF5F57"></div>
+            <div class="cdot" style="background:#FEBC2E"></div>
+            <div class="cdot" style="background:#28C840"></div>
+            <span style="margin-left:auto;font-size:11px;color:var(--muted)">views.py</span>
+          </div>
+          <div class="code-line"><span class="kw">from</span> <span class="fn">django.db</span> <span class="kw">import</span> models</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="kw">class</span> <span class="fn">BusinessWebsite</span>(models.Model):</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="var">client_name</span> = models.<span class="fn">CharField</span>(<span class="var">max_length</span>=<span class="num">200</span>)</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="var">business_type</span> = models.<span class="fn">CharField</span>(<span class="var">max_length</span>=<span class="num">100</span>)</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="var">delivered</span> = models.<span class="fn">BooleanField</span>(<span class="var">default</span>=<span class="kw">True</span>)</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="var">days_taken</span> = models.<span class="fn">IntegerField</span>(<span class="var">default</span>=<span class="num">7</span>)</div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__str__</span>(<span class="var">self</span>):</div>
+          <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">f"✅ {self.client_name} — Live!"</span></div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="cm"># Result: Happy clients, every time.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY STRIP -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-code"></i></div>
+          <div class="stat-tag">Java • Python • Django</div>
+          <div class="stat-label">Full Stack Developer</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="80">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-num">2.5<sup>+ yrs</sup></div>
+          <div class="stat-label">Industry Experience</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="160">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="stat-tag">Tamil Nadu</div>
+          <div class="stat-label">Chennai Based</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="240">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="stat-tag">Direct &amp; Fast</div>
+          <div class="stat-label">WhatsApp Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">What I Build</div>
+      <h2 class="section-title">Services & Solutions</h2>
+      <div class="divider"></div>
+      <p class="section-sub mx-auto">From simple business websites to complex ERP systems — built to scale.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-globe"></i></div>
+          <div class="service-name">Website Development</div>
+          <div class="service-desc">Professional business websites for shops, clinics, hotels, schools, and startups. SEO-ready, fast, and mobile-first.</div>
+          <div class="service-tag">Most Popular</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-heartbeat"></i></div>
+          <div class="service-name">Clinic Management System</div>
+          <div class="service-desc">Patient records, appointment scheduling, doctor availability, billing reports — all in one secure system.</div>
+          <div class="service-tag">Healthcare</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-truck"></i></div>
+          <div class="service-name">Logistics Software</div>
+          <div class="service-desc">Trip management, GPS tracking integration, driver management, automated invoicing and delivery reports.</div>
+          <div class="service-tag">Transport</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-school"></i></div>
+          <div class="service-name">School Management System</div>
+          <div class="service-desc">Attendance tracking, fee management, student records, exam results, and parent communication portal.</div>
+          <div class="service-tag">Education</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-boxes"></i></div>
+          <div class="service-name">Inventory Management</div>
+          <div class="service-desc">Stock control, purchase & sales tracking, supplier management, low-stock alerts and detailed reports.</div>
+          <div class="service-tag">Retail & Wholesale</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+        <div class="glass-card h-100">
+          <div class="service-icon-box"><i class="fas fa-cogs"></i></div>
+          <div class="service-name">Custom ERP Solutions</div>
+          <div class="service-desc">Tailor-made software built for your specific business workflow. Scalable, secure, and built on Django + PostgreSQL.</div>
+          <div class="service-tag">Enterprise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="section-eyebrow">Why Choose Me</div>
+        <h2 class="section-title">Why Clients Choose Udhaya Kumar</h2>
+        <p class="section-sub">Not just a developer — a partner who understands your business and delivers results.</p>
+        <a href="#contact" class="btn-hero-primary d-inline-flex mt-4"><i class="fas fa-arrow-right"></i> Let's Talk</a>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="glass-card">
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">Fast Delivery — 5 to 15 Days</div><div class="why-text-desc">No waiting months. I ship fast without cutting corners on quality.</div></div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">Affordable & Transparent Pricing</div><div class="why-text-desc">No hidden costs. What I quote is exactly what you pay. Zero surprises.</div></div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">Direct WhatsApp Support</div><div class="why-text-desc">No ticket systems. Text me on WhatsApp and I respond directly — during and after the project.</div></div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">Chennai Based, India Focused</div><div class="why-text-desc">Based in Tamil Nadu. I understand local businesses and communicate in Tamil or English — whichever is easier.</div></div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">2.5+ Years Real Industry Experience</div><div class="why-text-desc">Production experience at R2 Solutions — ERP, logistics, and enterprise software built for scale.</div></div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">SEO & Mobile First</div><div class="why-text-desc">Your site will rank on Google and look perfect on phones — where 90% of your customers are browsing.</div></div>
+          </div>
+          <div class="why-item" style="border:none;padding-bottom:0">
+            <div class="why-check"><i class="fas fa-check"></i></div>
+            <div><div class="why-text-title">Free 30-Day Post-Launch Support</div><div class="why-text-desc">I don't disappear after delivery. Free support for a full month after your site goes live.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">How It Works</div>
+      <h2 class="section-title">From Idea to Live — 5 Simple Steps</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7" data-aos="fade-up">
+        <div class="process-track">
+          <div class="process-item">
+            <div class="process-step-num">1</div>
+            <div class="process-icon">💬</div>
+            <div>
+              <div class="process-step-title">Requirement Discussion</div>
+              <div class="process-step-desc">We connect on WhatsApp or a call. I learn about your business, goals, and what you need — free, no commitment.</div>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-step-num">2</div>
+            <div class="process-icon">🎨</div>
+            <div>
+              <div class="process-step-title">UI Design</div>
+              <div class="process-step-desc">I create a design mockup with your branding — colors, layout, and pages. You approve before a single line of code is written.</div>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-step-num">3</div>
+            <div class="process-icon">⚙️</div>
+            <div>
+              <div class="process-step-title">Development</div>
+              <div class="process-step-desc">I build the full website or software using Python, Django, and modern frontend tools — fast, clean, and scalable.</div>
+            </div>
+          </div>
+          <div class="process-item">
+            <div class="process-step-num">4</div>
+            <div class="process-icon">🧪</div>
+            <div>
+              <div class="process-step-title">Testing & Revisions</div>
+              <div class="process-step-desc">You get a preview link to test everything. I fix any issues and make revisions until you're fully happy.</div>
+            </div>
+          </div>
+          <div class="process-item" style="padding-bottom:0">
+            <div class="process-step-num">5</div>
+            <div class="process-icon">🚀</div>
+            <div>
+              <div class="process-step-title">Go Live!</div>
+              <div class="process-step-desc">Your website goes live on your domain. I handle all technical deployment. You start getting customers from day one.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / CASE STUDIES -->
+<section id="portfolio" class="portfolio-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">Case Studies</div>
+      <h2 class="section-title">Problems Solved, Results Delivered</h2>
+      <div class="divider"></div>
+      <p class="section-sub mx-auto">Real software built with real business logic — see the problem, the solution, and the outcome.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Case Study 1 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="portfolio-card h-100">
+          <div class="portfolio-preview" style="background:linear-gradient(135deg,#0a1628,#0f1e35)">
+            <div class="portfolio-inner-card" style="width:88%">
+              <div class="pcard-bar">
+                <div class="pcd" style="background:#FF5F57"></div>
+                <div class="pcd" style="background:#FEBC2E"></div>
+                <div class="pcd" style="background:#28C840"></div>
+                <div class="pcard-url">vehicle-service.app</div>
+              </div>
+              <div class="pcard-body">
+                <div style="font-size:9px;color:#fff;font-weight:700;margin-bottom:8px">🚗 Vehicle Service Dashboard</div>
+                <div style="display:flex;gap:20px;margin-bottom:8px">
+                  <div style="text-align:center"><div style="font-size:16px;font-weight:800;color:var(--amber)">248</div><div style="font-size:8px;color:var(--muted)">Services</div></div>
+                  <div style="text-align:center"><div style="font-size:16px;font-weight:800;color:#4f8ef7">₹1.2L</div><div style="font-size:8px;color:var(--muted)">Revenue</div></div>
+                  <div style="text-align:center"><div style="font-size:16px;font-weight:800;color:#28C840">94%</div><div style="font-size:8px;color:var(--muted)">On Time</div></div>
+                </div>
+                <div style="background:rgba(245,166,35,0.15);border-radius:4px;height:4px;margin-top:6px"><div style="background:var(--amber);width:70%;height:100%;border-radius:4px"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-title">Vehicle Service Management System</div>
+            <div class="case-study-grid">
+              <div class="case-block">
+                <div class="case-block-label">Problem</div>
+                <div class="case-block-text">Manual service tracking on paper — slow and error-prone.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Solution</div>
+                <div class="case-block-text">Django app with invoices, customer history & dashboards.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Result</div>
+                <div class="case-block-text">Paperwork eliminated. Service tracking now fully digital.</div>
+              </div>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">Django</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">Bootstrap</span>
+              <span class="tech-pill">PDF Invoices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Case Study 2 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="portfolio-card h-100">
+          <div class="portfolio-preview" style="background:linear-gradient(135deg,#0f1a2c,#142236)">
+            <div class="portfolio-inner-card" style="width:88%">
+              <div class="pcard-bar">
+                <div class="pcd" style="background:#FF5F57"></div>
+                <div class="pcd" style="background:#FEBC2E"></div>
+                <div class="pcd" style="background:#28C840"></div>
+                <div class="pcard-url">inventory.app</div>
+              </div>
+              <div class="pcard-body">
+                <div style="font-size:9px;color:#fff;font-weight:700;margin-bottom:8px">📦 Inventory System</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <div style="background:rgba(79,142,247,0.15);border:1px solid rgba(79,142,247,0.3);border-radius:4px;padding:3px 8px;font-size:8px;color:#4f8ef7">Stock: 1,240 units</div>
+                  <div style="background:rgba(40,200,64,0.1);border:1px solid rgba(40,200,64,0.2);border-radius:4px;padding:3px 8px;font-size:8px;color:#28C840">In Stock</div>
+                </div>
+                <div style="margin-top:8px;font-size:8px;color:var(--muted)">Sales ↑ 18% this month</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-title">Inventory Management System</div>
+            <div class="case-study-grid">
+              <div class="case-block">
+                <div class="case-block-label">Problem</div>
+                <div class="case-block-text">Stock managed in Excel — no alerts when items ran low.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Solution</div>
+                <div class="case-block-text">Real-time stock control with auto low-stock alerts and sales reports.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Result</div>
+                <div class="case-block-text">Zero stockouts. Purchase decisions now data-driven.</div>
+              </div>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">Django</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">DRF</span>
+              <span class="tech-pill">Reports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Case Study 3 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="portfolio-card h-100">
+          <div class="portfolio-preview" style="background:linear-gradient(135deg,#0a1a1f,#0f2030)">
+            <div class="portfolio-inner-card" style="width:88%">
+              <div class="pcard-bar">
+                <div class="pcd" style="background:#FF5F57"></div>
+                <div class="pcd" style="background:#FEBC2E"></div>
+                <div class="pcd" style="background:#28C840"></div>
+                <div class="pcard-url">attendance.app</div>
+              </div>
+              <div class="pcard-body">
+                <div style="font-size:9px;color:#fff;font-weight:700;margin-bottom:8px">📋 Attendance Tracker</div>
+                <div style="display:flex;gap:16px;margin-bottom:6px">
+                  <div><div style="font-size:13px;font-weight:800;color:#28C840">42</div><div style="font-size:8px;color:var(--muted)">Present</div></div>
+                  <div><div style="font-size:13px;font-weight:800;color:#FF5F57">6</div><div style="font-size:8px;color:var(--muted)">Absent</div></div>
+                  <div><div style="font-size:13px;font-weight:800;color:var(--amber)">3</div><div style="font-size:8px;color:var(--muted)">Leave</div></div>
+                </div>
+                <div style="font-size:8px;color:var(--muted)">Today — June 23, 2026 · IT Dept</div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-title">Attendance Management System</div>
+            <div class="case-study-grid">
+              <div class="case-block">
+                <div class="case-block-label">Problem</div>
+                <div class="case-block-text">Attendance marked manually in registers — no monthly reports.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Solution</div>
+                <div class="case-block-text">Digital tracker with leave management and auto monthly summaries.</div>
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">Result</div>
+                <div class="case-block-text">HR reporting time cut from hours to seconds.</div>
+              </div>
+            </div>
+            <div class="tech-pills">
+              <span class="tech-pill">Django</span>
+              <span class="tech-pill">Bootstrap</span>
+              <span class="tech-pill">Reports</span>
+              <span class="tech-pill">Dashboard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="https://udhayakumar-18.github.io/portfolio/" target="_blank" class="btn-plan-outline" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--glass-border);color:var(--text);transition:all 0.2s">
+        <i class="fas fa-external-link-alt"></i> View Full Portfolio
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">Tech Stack</div>
+      <h2 class="section-title">Technologies I Use</h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Row 1: Python Backend -->
+    <div class="row g-3 justify-content-center mb-3">
+  <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="150">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#E76F00" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.48-55.308-.607-36.115-5.969zM44.629 84.455s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.181 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#5382A1" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/><path fill="#E76F00" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.322 9.386-.786 18.797-2.457 18.797-2.457s-3.297 1.414-5.684 3.044c-22.949 6.038-67.286 3.227-54.508-2.945 10.832-5.221 19.417-4.668 19.417-4.668zM90.609 93.041c23.344-12.135 12.549-23.801 5.005-22.218-1.845.389-2.659.725-2.659.725s.681-.106 1.98-.288c9.428-1.304 16.659 9.77-4.8 14.954 0 .001.135-.112.474-.173z"/><path fill="#5382A1" d="M76.491 1.587S89.459 14.563 64.206 34.341c-20.08 15.865-4.579 24.915-.006 35.239-11.718-10.578-20.312-19.894-14.549-28.574C58.055 28.71 81.502 22.758 76.491 1.587z"/><path fill="#E76F00" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg></div>
+          <div class="tech-name">Java</div><div class="tech-type">Programming</div>
+        </div>
+      </div>
+      <!-- Python -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="0">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><linearGradient id="py1" x1="70.252" x2="170.659" y1="1237.476" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="py2" x1="209.474" x2="173.62" y1="1098.811" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#py1)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"/><path fill="url(#py2)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"/></svg></div>
+          <div class="tech-name">Python</div><div class="tech-type">Backend</div>
+        </div>
+      </div>
+
+      <!-- Django -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="50">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#092E20" d="M0 0h128v128H0z"/><path fill="#44B78B" d="M59.448 18.44h13.414v51.24c-6.886 1.308-11.934 1.822-17.41 1.822-16.364 0-24.887-7.396-24.887-21.597 0-13.712 9.053-22.64 23.09-22.64 2.19 0 3.843.176 5.793.7V18.44zm0 40.896c-1.57-.525-2.855-.7-4.513-.7-6.8 0-10.724 4.246-10.724 11.67 0 7.24 3.75 11.224 10.636 11.224 1.48 0 2.678-.088 4.6-.35V59.336zM87.32 36.68h13.416v44.888c0 15.497-1.134 22.945-4.424 29.356-3.066 6.185-7.11 10.1-15.46 14.41l-12.46-5.883c8.352-3.918 12.398-7.483 15.03-12.922 2.718-5.527 3.898-12.05 3.898-29.094V36.68zm-13.415-18.24h13.415v13.712H73.905V18.44z"/></svg></div>
+          <div class="tech-name">Django</div><div class="tech-type">Framework</div>
+        </div>
+      </div>
+
+<!-- Spring Boot -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="200">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#77BC1F" d="M116.452 6.643s3.62 21.037-13.737 33.48c0 0 8.708-21.074-6.79-38.123 0 0 13.116 3.478 20.527 4.643zM93.00 0s5.434 25.158-14.593 42.196c0 0 10.577-25.455-7.43-46.196 0 0 16.074 4.21 22.023 4zM68.19 4.5s6.515 30.082-17.523 50.626C50.667 55.126 62.97 23.688 41.5 0c0 0 19.58 5.04 26.69 4.5zM47.5 19.5C47.5 19.5 51 41 35 56c0 0 10-24-5-40 0 0 12 2 17.5 3.5zM86.531 128c-1.992 0-3.9-.324-5.681-.976-4.765-1.752-8.526-5.665-10.006-10.499-.741-2.434-.832-4.954-.296-7.293H56.46c.52 2.34.422 4.856-.32 7.293-1.481 4.834-5.24 8.747-10.006 10.499-1.78.652-3.688.976-5.681.976H86.53zM108.703 88.946H19.297C15.27 88.946 12 85.676 12 81.649V68.407C12 64.38 15.27 61.11 19.297 61.11h89.406c4.027 0 7.297 3.27 7.297 7.297v13.242c0 4.027-3.27 7.297-7.297 7.297zM56.46 109.532h15.08c-.536 2.339-.445 4.859.296 7.293H56.164c.741-2.434.832-4.954.296-7.293z"/><path fill="#fff" d="M30 73a4 4 0 100 8 4 4 0 000-8zm18 0a4 4 0 100 8 4 4 0 000-8zm18 0a4 4 0 100 8 4 4 0 000-8zm18 0a4 4 0 100 8 4 4 0 000-8zm18 0a4 4 0 100 8 4 4 0 000-8z"/></svg></div>
+          <div class="tech-name">Spring Boot</div><div class="tech-type">Framework</div>
+        </div>
+      </div>
+
+      <!-- DRF -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="100">
+        <div class="tech-card">
+          <div class="tech-logo">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="8" fill="#a30000"/>
+              <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="11" fill="#fff">DRF</text>
+            </svg>
+          </div>
+          <div class="tech-name">Django REST Framework</div><div class="tech-type">REST APIs</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row 2: Frontend -->
+    <div class="row g-3 justify-content-center mb-3">
+
+      <!-- JavaScript -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="0">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg></div>
+          <div class="tech-name">JavaScript</div><div class="tech-type">Frontend</div>
+        </div>
+      </div>
+
+      <!-- HTML5 -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="50">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg></div>
+          <div class="tech-name">HTML5</div><div class="tech-type">Markup</div>
+        </div>
+      </div>
+
+      <!-- CSS3 -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="100">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354H64.001v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.044-.331-3.679h34.646zM64.001 51.431v13.831H48.319l-.277-3.108-.631-7.044-.33-3.679H64.001z"/></svg></div>
+          <div class="tech-name">CSS3</div><div class="tech-type">Styling</div>
+        </div>
+      </div>
+
+      <!-- Bootstrap -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="150">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#7952B3" d="M0 14.985c0-8.27 6.699-14.985 14.985-14.985h98.03C121.301 0 128 6.715 128 14.985v98.03c0 8.27-6.699 14.985-14.985 14.985H14.985C6.715 128 0 121.285 0 113.015V14.985z"/><path fill="#fff" d="M62.45 91H36V38.9h26.6c4.5 0 8.2.6 11.1 1.8 2.9 1.2 5 2.8 6.4 4.9 1.4 2.1 2.1 4.4 2.1 7.1 0 2.5-.6 4.6-1.8 6.3-1.2 1.7-2.8 3-4.9 3.8v.5c2.7.9 4.8 2.4 6.3 4.5 1.5 2.1 2.3 4.6 2.3 7.5 0 2.9-.7 5.5-2.2 7.8-1.5 2.3-3.7 4.1-6.6 5.4C72.4 89.8 68.7 91 62.45 91zm-9.85-9.5h8.5c3.6 0 6.2-.7 7.8-2 1.6-1.3 2.4-3.1 2.4-5.4 0-1.7-.4-3.1-1.2-4.3-.8-1.2-1.9-2.1-3.4-2.7-1.5-.6-3.2-.9-5.1-.9H52.6v15.3zm0-24.3h7.7c1.7 0 3.2-.3 4.5-.8 1.3-.5 2.3-1.3 3-2.4.7-1.1 1.1-2.4 1.1-3.9 0-2.1-.7-3.8-2.2-5.1-1.5-1.3-3.7-1.9-6.7-1.9H52.6V57.2z"/></svg></div>
+          <div class="tech-name">Bootstrap</div><div class="tech-type">UI Framework</div>
+        </div>
+      </div>
+
+<!-- PostgreSQL -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="0">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#336791" d="M93.809 92.112c.785-6.533.55-7.492 5.416-6.433l1.235.108c3.742.17 8.637-.602 11.513-1.938 6.191-2.873 9.861-7.668 3.758-6.409-13.924 2.873-14.881-1.842-14.881-1.842 14.703-21.815 20.849-49.508 15.543-56.287C100.875 2.67 74.49 9.587 74.1 9.807l-.116.023c-2.463-.524-5.218-.824-8.33-.837-5.631-.107-9.906 1.482-13.14 3.956 0 0-39.955-16.498-38.103 20.74.397 7.961 11.41 60.189 24.513 44.413 4.802-5.769 9.437-10.655 9.437-10.655 2.303 1.528 5.059 2.308 7.947 2.028l.224-.19c-.056.571-.03 1.129.087 1.791-3.373 3.76-2.381 4.421-9.114 5.807-6.817 1.4-2.814 3.895-.199 4.549 3.163.789 10.469 1.907 15.427-5.005l-.198.787c1.325 1.059 1.247 7.608 1.427 12.291.18 4.684.513 8.927 1.485 11.46.971 2.532 2.123 8.993 11.153 7.14 7.561-1.572 13.51-3.956 14.095-25.648"/><path fill="#fff" d="M90.682 81.873c-1.525 6.605-1.525 12.728-5.09 18.073-4.563 6.906-12.124 8.81-16.335 7.984-11.08-2.16-13.338-13.51-14.063-23.7-.5-6.945.032-13.736.032-13.736-2.97 1.463-6.12 2.103-9.3 2.018-1.86-.049-3.738-.38-5.537-1.01l-.523 1.068c-1.234 2.524-2.458 4.982-3.687 7.057-2.51 4.16-7.026 9.212-11.737 9.012-1.83-.079-4.18-.91-5.91-6.03-2.52-7.435-4.94-19.8-7.17-28.88C9.387 43.178 7.838 36.362 7.7 34.25 6.527 17.22 26.78 18.997 37.5 22.32c3.26-2.37 7.42-3.84 12.64-3.94 2.78-.05 5.29.29 7.53.96 11.08-3.89 32.45-9.7 42.69 3.41 1.29 1.64.38 10.45-3.86 22.96-1.71 4.7-3.77 9.79-5.98 14.64-1.23 2.64-2.45 5.06-3.59 7.15l.24.33c1.25 1.86 2.72 4.08 2.51 12.05z"/></svg></div>
+          <div class="tech-name">PostgreSQL</div><div class="tech-type">Database</div>
+        </div>
+      </div>
+
+      <!-- MySQL -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="50">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#00618A" d="M2 2h35.91v8.95H11.95V117.1H2V2z"/><path fill="#E48E00" d="M90.09 2H126v115.1h-9.94V10.95H90.09V2z"/><path fill="#00618A" d="M37.91 64.22c0-9.35 8.14-16.93 18.18-16.93 10.03 0 18.17 7.58 18.17 16.93S66.12 81.16 56.09 81.16c-10.04 0-18.18-7.59-18.18-16.94zm18.18 7.98c4.43 0 8.02-3.58 8.02-7.98s-3.59-7.99-8.02-7.99c-4.44 0-8.03 3.59-8.03 7.99s3.59 7.98 8.03 7.98z"/></svg></div>
+          <div class="tech-name">MySQL</div><div class="tech-type">Database</div>
+        </div>
+      </div>
+
+      <!-- Git -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-auto" data-aos="zoom-in" data-aos-delay="100">
+        <div class="tech-card">
+          <div class="tech-logo"><svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path fill="#F34F29" d="M124.742 58.378L69.625 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.685 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.667 9.667 0 01-13.683 0 9.716 9.716 0 01-2.105-10.521L68.574 47.933l-.002 32.533a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.785-3.778-9.906 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.11c-2.711-2.703-3.477-6.633-2.299-10.021L41.131 21.181 3.289 59.021c-3.172 3.179-3.172 8.325 0 11.499l55.116 55.115c3.172 3.17 8.32 3.17 11.497 0l54.842-54.843c3.17-3.176 3.17-8.316-.002-11.414z"/></svg></div>
+          <div class="tech-name">Git</div><div class="tech-type">Version Control</div>
+        </div>
+      </div>   
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="section-title">Simple, Honest Pricing</h2>
+      <div class="divider"></div>
+      <p class="section-sub mx-auto">No hidden fees. Pick a plan or contact me for a custom quote.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="pricing-card h-100">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">₹5,000 <small>one-time</small></div>
+          <div class="plan-desc">Perfect for small businesses going online for the first time</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Up to 5 Pages</li>
+            <li><i class="fas fa-check"></i> Responsive Design</li>
+            <li><i class="fas fa-check"></i> Contact Form</li>
+            <li><i class="fas fa-check"></i> WhatsApp Button</li>
+            <li><i class="fas fa-check"></i> Google Maps</li>
+            <li><i class="fas fa-check"></i> Basic SEO Setup</li>
+            <li><i class="fas fa-check"></i> Hosting Guidance</li>
+          </ul>
+          <a href="#contact" class="btn-plan btn-plan-outline">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="pricing-card featured h-100">
+          <div class="featured-badge">⭐ Most Popular</div>
+          <div class="plan-name">Business</div>
+          <div class="plan-price">₹12,000 <small>one-time</small></div>
+          <div class="plan-desc">Full-featured website for growing businesses that need more power</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Admin Panel</li>
+            <li><i class="fas fa-check"></i> Dynamic Website</li>
+            <li><i class="fas fa-check"></i> Full SEO Optimization</li>
+            <li><i class="fas fa-check"></i> Hosting Support</li>
+            <li><i class="fas fa-check"></i> Custom Design</li>
+            <li><i class="fas fa-check"></i> Image Gallery</li>
+            <li><i class="fas fa-check"></i> 30 Days Free Support</li>
+            <li><i class="fas fa-check"></i> Enquiry Forms</li>
+          </ul>
+          <a href="#contact" class="btn-plan btn-plan-primary">Get Started</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="pricing-card h-100">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">₹25,000<small>+ one-time</small></div>
+          <div class="plan-desc">Custom software & ERP systems for established businesses</div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Custom Software</li>
+            <li><i class="fas fa-check"></i> Admin Dashboard</li>
+            <li><i class="fas fa-check"></i> Database Design</li>
+            <li><i class="fas fa-check"></i> Reports & Analytics</li>
+            <li><i class="fas fa-check"></i> Ongoing Maintenance</li>
+            <li><i class="fas fa-check"></i> REST API</li>
+            <li><i class="fas fa-check"></i> 60 Days Support</li>
+            <li><i class="fas fa-check"></i> Multi-language</li>
+          </ul>
+          <a href="#contact" class="btn-plan btn-plan-outline">Contact Now</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-4" style="font-size:13px;color:var(--muted)">💡 Not sure which plan? <a href="#contact" style="color:var(--amber);text-decoration:none">Contact me for a free consultation</a> — I'll recommend the right fit.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How long does development take?</button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Usually 5–15 days depending on complexity. A simple business website takes 5–7 days. A management system or ERP takes 10–20 days. I always give you a clear timeline upfront before starting.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Do you provide hosting?</button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes. I help you choose the right hosting plan and set everything up. For small sites, I recommend Hostinger or Render. For larger systems, I configure VPS hosting on DigitalOcean or AWS.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Will the website work on mobile?</button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Absolutely. Every website I build is 100% mobile responsive. I test on multiple screen sizes — phones, tablets, and desktops — to ensure a perfect experience everywhere.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Is support included after delivery?</button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes. All plans include 30 days of free post-launch support. Premium plans include 60 days. You can reach me directly on WhatsApp — no ticket systems or delays.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Can you work with clients outside Chennai?</button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes! I work with clients across Tamil Nadu and all over India remotely. All communication happens over WhatsApp, phone calls, or video calls — location is no barrier.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">What information do you need to start?</button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Just tell me about your business — what you do, what you need on the website, and your budget. I'll handle everything else. You don't need any technical knowledge at all.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 text-center text-lg-start" data-aos="fade-right">
+        <div class="about-avatar mx-auto mx-lg-0">
+          <img src="photo.jpg"
+     alt="Udhaya Kumar"
+     style="
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:50%;
+     ">
+        </div>
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">Hi, I'm Udhaya Kumar</h2>
+        <p style="color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:20px">
+          Full Stack Developer with 2.5+ years of experience building web applications and ERP systems using Python, Django, Java, Spring Boot, JavaScript, and PostgreSQL.
+        </p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:24px">
+          I help businesses automate their work with modern, secure, and scalable software — delivered fast, at honest prices. Based in Chennai, Tamil Nadu.
+        </p>
+        <div style="margin-bottom:24px">
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">Django</span>
+          <span class="skill-badge">DRF</span>
+          <span class="skill-badge">Java</span>
+          <span class="skill-badge">Spring Boot</span>
+          <span class="skill-badge">PostgreSQL</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">Bootstrap</span>
+          <span class="skill-badge">Git</span>
+        </div>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+          <a href="https://udhayakumar-18.github.io/portfolio/" target="_blank" class="btn-hero-primary" style="font-size:13px;padding:11px 22px"><i class="fas fa-external-link-alt"></i> View Portfolio</a>
+          <a href="#contact" class="btn-plan btn-plan-outline" style="font-size:13px;padding:11px 22px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:10px"><i class="fas fa-envelope"></i> Hire Me</a>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="glass-card text-center" style="padding:24px">
+              <div style="font-size:32px;margin-bottom:8px">🏢</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--white);font-size:15px">R2 Solutions</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">Current Employer<br>ERP & Logistics Software</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass-card text-center" style="padding:24px">
+              <div style="font-size:32px;margin-bottom:8px">🎓</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--white);font-size:15px">Tap Academy</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">Trained At<br>Full Stack Development</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass-card text-center" style="padding:24px">
+              <div style="font-size:32px;margin-bottom:8px">📍</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--white);font-size:15px">Chennai, TN</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">Based In<br>Available Remote</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="glass-card text-center" style="padding:24px">
+              <div style="font-size:32px;margin-bottom:8px">💼</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--white);font-size:15px">Open for Projects</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">Chennai &amp; Remote<br>Available Now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-eyebrow">Contact</div>
+      <h2 class="section-title">Let's Build Something Great</h2>
+      <div class="divider"></div>
+      <p class="section-sub mx-auto">Fill the form or reach out directly. I respond within 2 hours.</p>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="d-flex flex-column gap-3 mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon-box"><i class="fas fa-phone"></i></div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Call / WhatsApp</div>
+              <div style="font-weight:600;color:var(--white)">+91 9159976065</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Email</div>
+              <div style="font-weight:600;color:var(--white)">d.udhayakumar16@gmail.com</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon-box"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:2px">WhatsApp</div>
+              <a href="https://wa.me/919159976065" target="_blank" style="font-weight:600;color:#25D366;text-decoration:none">Chat Now →</a>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Location</div>
+              <div style="font-weight:600;color:var(--white)">Chennai, Tamil Nadu</div>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/919159976065?text=Hi Udhaya, I want to get a website / software built." target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#000;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:14px;border-radius:12px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='#1ebe5d'" onmouseout="this.style.background='#25D366'">
+          <i class="fab fa-whatsapp" style="font-size:20px"></i> WhatsApp Me Directly
+        </a>
+      </div>
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="contact-form-card">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--white);font-size:18px;margin-bottom:4px">Send a Free Quote Request</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:24px">I'll reply within 2 hours with a plan and cost estimate.</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Your Name</label>
+              <input type="text" id="fName" class="form-control" placeholder="Murugan Raj" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" id="fPhone" class="form-control" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="fEmail" class="form-control" placeholder="you@gmail.com" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Business Type</label>
+              <select id="fBusiness" class="form-select">
+                <option value="">Select your business...</option>
+                <option>School / College</option>
+                <option>Gym / Fitness Studio</option>
+                <option>Hotel / Restaurant</option>
+                <option>Clinic / Hospital</option>
+                <option>Logistics / Transport</option>
+                <option>Showroom / Retail</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Service Required</label>
+              <select id="fService" class="form-select">
+                <option value="">Select service...</option>
+                <option>Website Development</option>
+                <option>Management System</option>
+                <option>ERP / Custom Software</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Budget</label>
+              <select id="fBudget" class="form-select">
+                <option value="">Select budget...</option>
+                <option>₹5,000 – ₹10,000</option>
+                <option>₹10,000 – ₹20,000</option>
+                <option>₹20,000 – ₹50,000</option>
+                <option>₹50,000+</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Tell me about your project</label>
+              <textarea id="fMessage" class="form-control" rows="4" placeholder="Describe your business and what you need. E.g. I run a gym in Chennai with 100+ members. I need a website with membership plans, trainer profiles and WhatsApp booking..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-submit" id="submitBtn" onclick="sendQuoteEmail(event)">
+                <i class="fas fa-paper-plane me-2" id="submitIcon"></i>
+                <span id="submitText">Send Quote Request</span>
+              </button>
+              <div id="formStatus" style="margin-top:14px;display:none;padding:14px 18px;border-radius:10px;font-size:14px;font-weight:600;text-align:center"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-logo"><i class="fas fa-code me-2" style="color:var(--amber)"></i>Udhay <span>Solutions</span></div>
+        <div class="footer-tagline">Professional websites & business software for companies across India.</div>
+        <div class="mt-3">
+          <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/udhayakumar-18" target="_blank" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/919159976065" target="_blank" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2 footer-links">
+        <h6>Services</h6>
+        <ul>
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">ERP Solutions</a></li>
+          <li><a href="#services">Inventory Software</a></li>
+          <li><a href="#services">School Management</a></li>
+          <li><a href="#services">Logistics Software</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2 footer-links">
+        <h6>Quick Links</h6>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 footer-links">
+        <h6>Contact Info</h6>
+        <ul>
+          <li><a href="tel:+919159976065"><i class="fas fa-phone me-2" style="color:var(--amber)"></i>+91 91599 76065</a></li>
+          <li><a href="mailto:d.udhayakumar16@gmail.com"><i class="fas fa-envelope me-2" style="color:var(--amber)"></i>d.udhayakumar16@gmail.com</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt me-2" style="color:var(--amber)"></i>Chennai, Tamil Nadu</a></li>
+          <li><a href="https://udhayakumar-18.github.io/portfolio/" target="_blank"><i class="fas fa-globe me-2" style="color:var(--amber)"></i>View Portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div style="font-size:13px;color:var(--muted)">© 2026 Udhaya Kumar — Built with ❤️ in Chennai, Tamil Nadu</div>
+      <div style="font-size:13px;color:var(--muted)">Python · Django · Java · Spring Boot · PostgreSQL</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Quote Form Email Handler — Web3Forms -->
+<script>
+// ⚠️ REPLACE THIS with your key from https://web3forms.com
+const WEB3FORMS_KEY = 'b4a3cf70-c1be-462a-9e14-9b1029bc79c5';
+
+async function sendQuoteEmail(e) {
+  e.preventDefault();
+
+  const name    = document.getElementById('fName').value.trim();
+  const phone   = document.getElementById('fPhone').value.trim();
+  const email   = document.getElementById('fEmail').value.trim();
+  const biz     = document.getElementById('fBusiness').value;
+  const service = document.getElementById('fService').value;
+  const budget  = document.getElementById('fBudget').value;
+  const message = document.getElementById('fMessage').value.trim();
+
+  // Basic validation
+  if (!name || !phone || !email) {
+    showStatus('error', '⚠️ Please fill in your Name, Phone and Email.');
+    return;
+  }
+
+  if (WEB3FORMS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+    showStatus('error', '⚙️ Setup needed: Get your free key at web3forms.com and paste it in the HTML.');
+    return;
+  }
+
+  // Set loading state
+  const btn  = document.getElementById('submitBtn');
+  const icon = document.getElementById('submitIcon');
+  const txt  = document.getElementById('submitText');
+  btn.disabled = true;
+  icon.className = 'fas fa-spinner fa-spin me-2';
+  txt.textContent = 'Sending...';
+
+  // Build JSON payload for Web3Forms
+  const payload = {
+    access_key:       WEB3FORMS_KEY,
+    subject:          '🚀 New Quote Request — ' + name,
+    from_name:        'Udhaya Kumar Website',
+    name:             name,
+    email:            email,
+    phone:            phone,
+    business_type:    biz     || 'Not specified',
+    service_required: service || 'Not specified',
+    budget:           budget  || 'Not specified',
+    message:          message || 'No message provided'
+  };
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:    JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      showStatus('success', '✅ Quote request sent! I will reply within 2 hours. 🙏');
+      ['fName','fPhone','fEmail','fMessage'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('fBusiness').selectedIndex = 0;
+      document.getElementById('fService').selectedIndex  = 0;
+      document.getElementById('fBudget').selectedIndex   = 0;
+    } else {
+      throw new Error(data.message || 'Submission failed');
+    }
+  } catch (err) {
+    showStatus('error', '❌ Sending failed. Please WhatsApp me directly or try again.');
+  } finally {
+    btn.disabled = false;
+    icon.className = 'fas fa-paper-plane me-2';
+    txt.textContent = 'Send Quote Request';
+  }
+}
+
+function showStatus(type, msg) {
+  const el = document.getElementById('formStatus');
+  el.style.display = 'block';
+  if (type === 'success') {
+    el.style.background = 'rgba(37,211,102,0.12)';
+    el.style.border     = '1px solid rgba(37,211,102,0.4)';
+    el.style.color      = '#25D366';
+  } else {
+    el.style.background = 'rgba(255,80,80,0.12)';
+    el.style.border     = '1px solid rgba(255,80,80,0.4)';
+    el.style.color      = '#ff6b6b';
+  }
+  el.textContent = msg;
+  setTimeout(() => { el.style.display = 'none'; }, 7000);
+}
+</script>
+<script>
+AOS.init({once:true,duration:700,easing:'ease-out-cubic'});
+
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// Scroll-spy for active nav
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link[href^="#"]');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const active=document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if(active)active.classList.add('active');
+    }
+  });
+},{threshold:0.4});
+sections.forEach(s=>observer.observe(s));
+
+// Close chat widget when clicking outside
+document.addEventListener('click',e=>{
+  const widget=document.querySelector('.chat-widget');
+  const toggle=document.querySelector('.chat-toggle-btn');
+  if(!widget.contains(e.target)&&!toggle.contains(e.target)){
+    widget.classList.remove('visible');
+  }
+});
+</script>
+</body>
+</html>
